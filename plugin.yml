@@ -1,0 +1,14 @@
+name: Airdrop
+version: 1.0.0
+main: dev.airdrop.AirdropPlugin
+api-version: '1.21'
+description: Аирдропы пяти редкостей: шалкер с лутом появляется в случайном месте мира.
+commands:
+  airdrop:
+    description: Управление аирдропами (для админов)
+    usage: /airdrop start [тип] | /airdrop now [тип] | /airdrop clear
+    permission: airdrop.admin
+permissions:
+  airdrop.admin:
+    description: Доступ к команде /airdrop
+    default: op
