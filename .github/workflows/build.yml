@@ -1,0 +1,22 @@
+name: Build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build all plugins
+        run: |
+          for pom in $(find . -name pom.xml -not -path "./.git/*"); do
+            mvn -B package --file "$pom"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugins
+          path: "**/target/*.jar"
